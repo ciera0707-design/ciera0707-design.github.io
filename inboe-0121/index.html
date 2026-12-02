@@ -1,0 +1,1363 @@
+```html
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>たった今考えた陰謀論を君に捧ぐよ。</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            mono: ['"Share Tech Mono"', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#070a0f',
+              panel: '#0f141c',
+              border: '#1e293b',
+              green: '#00ff66',
+              amber: '#f59e0b',
+              red: '#ef4444',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070a0f;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 30%, rgba(0, 255, 102, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(239, 68, 68, 0.05) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px, 22px 22px;
+      overflow-x: hidden;
+    }
+
+    /* 端末風スキャンライン */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.16) 50%,
+        rgba(0, 0, 0, 0.16)
+      );
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.3;
+    }
+
+    /* TOP SECRET スタンプ */
+    .stamp-secret {
+      border: 4px solid #ef4444;
+      color: #ef4444;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      transform: rotate(-12deg);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.3), inset 0 0 10px rgba(239, 68, 68, 0.2);
+      mix-blend-mode: screen;
+    }
+
+    /* カード反転アニメーション */
+    @keyframes flipPop {
+      0% { transform: scale(1) rotateY(0deg); }
+      50% { transform: scale(0.94) rotateY(90deg); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+    .animate-flip {
+      animation: flipPop 0.25s ease-out;
+    }
+
+    /* 残り5秒以下の警告点滅 */
+    @keyframes dangerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); border-color: #ef4444; }
+      50% { box-shadow: 0 0 16px 3px rgba(239, 68, 68, 0.5); border-color: #fca5a5; }
+    }
+    .timer-danger {
+      animation: dangerPulse 0.65s infinite;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-cyber-green selection:text-black pb-3">
+  <div class="scanlines"></div>
+
+  <!-- 1. スリムヘッダー（2行コンパクト） -->
+  <header class="sticky top-0 z-30 bg-[#070a0f]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div id="timer-wrapper" class="max-w-5xl mx-auto px-2 sm:px-3 py-1.5">
+      <!-- 1行目：タイトル ＋ ミュート・履歴・カード再配布 -->
+      <div class="flex items-center justify-between gap-1.5 rounded-lg px-1 py-0.5 border border-transparent transition-all">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div class="w-6 h-6 rounded bg-red-950/90 border border-red-500/60 flex items-center justify-center text-red-500 shrink-0">
+            <i class="fa-solid fa-eye text-[11px]"></i>
+          </div>
+          <h1 class="text-xs sm:text-sm font-black tracking-tight text-white truncate">
+            たった今考えた陰謀論を君に捧ぐよ。
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btn-sound" onclick="toggleSound()" title="効果音 ON/OFF" class="w-7 h-7 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-cyber-green hover:border-cyber-green flex items-center justify-center text-xs transition-colors">
+            <i id="icon-sound" class="fa-solid fa-volume-high"></i>
+          </button>
+          <button onclick="openHistoryModal()" title="履歴を見る" class="flex items-center gap-1 px-2 h-7 rounded bg-slate-900 border border-slate-700 text-slate-300 hover:text-amber-300 hover:border-amber-500/60 text-xs font-bold transition-colors">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span class="hidden sm:inline">履歴</span>
+            <span id="history-count-badge" class="px-1 py-0.2 rounded bg-slate-800 text-[10px] font-mono text-amber-300">0</span>
+          </button>
+          <button onclick="dealNewHand(true)" class="flex items-center gap-1 px-2.5 h-7 rounded bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-600 hover:to-teal-600 text-white text-xs font-bold border border-emerald-400/40 shadow active:scale-95 transition-all">
+            <i class="fa-solid fa-shuffle text-[11px]"></i>
+            <span>カード再配布</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2行目：タイマー切替 ＋ カウントダウン -->
+      <div class="flex items-center justify-between gap-2 mt-1 pt-1 border-t border-slate-800/80 px-1">
+        <div class="flex items-center gap-1">
+          <button data-time="10" onclick="selectTimeLimit(10)" class="time-btn px-2 py-0.5 rounded text-[11px] font-bold border transition-all">10秒</button>
+          <button data-time="20" onclick="selectTimeLimit(20)" class="time-btn px-2 py-0.5 rounded text-[11px] font-bold border transition-all">20秒</button>
+          <button data-time="30" onclick="selectTimeLimit(30)" class="time-btn px-2 py-0.5 rounded text-[11px] font-bold border transition-all">30秒</button>
+          <button data-time="0" onclick="selectTimeLimit(0)" class="time-btn px-2 py-0.5 rounded text-[11px] font-bold border transition-all">エンドレス</button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span id="timer-status-badge" class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-cyber-green border border-emerald-700/50">ENDLESS</span>
+          <div id="timer-display" class="font-mono text-base font-bold tracking-wider text-cyber-green min-w-[46px] text-right leading-none">
+            ∞
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 極細プログレスバー -->
+    <div class="w-full h-1 bg-slate-900 overflow-hidden">
+      <div id="timer-progress" class="h-full bg-cyber-green transition-all duration-100 ease-linear w-full"></div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ（スクロールレス高密度配置） -->
+  <main class="max-w-5xl mx-auto px-2 sm:px-3 pt-2 space-y-2 relative z-10">
+
+    <!-- 2. お題バナー ＋ 文章組み立てエリア ＋ アクションバー（一体化） -->
+    <section class="bg-[#0f141c]/95 border border-slate-700/80 rounded-xl shadow-xl overflow-hidden">
+      <!-- 2-A. 極秘お題バナー（2段・可変高さ構造） -->
+      <div id="topic-section" class="bg-amber-950/25 border-b border-amber-500/30 px-2.5 py-1.5 transition-colors">
+        <!-- 上段：左にカテゴリバッジ（またはOFF表示）、右に操作ボタン群 -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="topic-category-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0">
+              日常の闇
+            </span>
+            <span id="topic-lock-indicator" class="hidden text-[10px] text-amber-400 shrink-0" title="固定中">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <!-- お題OFF表示 -->
+            <div id="topic-off-label" class="hidden text-[11px] font-mono text-slate-500">
+              <i class="fa-solid fa-ban mr-1"></i>お題OFF（フリー作成）
+            </div>
+          </div>
+
+          <!-- お題コントロール -->
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-topic-lock" onclick="toggleTopicLock()" title="固定（ロック）" class="w-6 h-6 rounded border text-[10px] flex items-center justify-center transition-all bg-slate-800 border-slate-700 text-slate-300 hover:border-amber-400 hover:text-amber-300">
+              <i id="icon-topic-lock" class="fa-solid fa-lock-open"></i>
+            </button>
+            <button id="btn-topic-change" onclick="pickNewTopic(true)" title="お題を変更" class="w-6 h-6 rounded border text-[10px] flex items-center justify-center transition-all bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200 hover:text-amber-300 active:scale-95">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+            <button id="btn-topic-toggle" onclick="toggleTopicMode()" title="お題ON/OFF" class="px-1.5 h-6 rounded border text-[10px] font-bold transition-all bg-amber-500/20 border-amber-500 text-amber-300">
+              <span id="topic-toggle-label">ON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 下段：横幅100%の可変高さお題テキスト領域（全文表示） -->
+        <div
+          id="topic-card-body"
+          class="mt-1.5 w-full h-auto rounded-lg border border-amber-500/25 bg-amber-950/35 px-2.5 py-1.5"
+        >
+          <p id="topic-text" class="w-full h-auto text-xs sm:text-sm font-serif font-bold text-amber-50 whitespace-normal break-words leading-snug">
+            <!-- JSで描画 -->
+          </p>
+        </div>
+      </div>
+
+      <!-- 2-B. 文章組み立てエリア -->
+      <div class="p-2 space-y-1.5">
+        <div id="sentence-area" class="min-h-[48px] bg-[#070a0f]/90 border border-dashed border-slate-700 rounded-lg p-1.5 flex flex-wrap items-center gap-1.5">
+          <!-- JSで描画 -->
+        </div>
+
+        <!-- 1行プレビュー -->
+        <div class="bg-slate-950/90 border border-slate-800/90 rounded-md px-2 py-1 flex items-baseline gap-1.5">
+          <span class="text-[10px] font-mono text-cyber-amber shrink-0">OUT&gt;</span>
+          <p id="live-preview-text" class="text-xs sm:text-sm font-serif font-bold text-white leading-snug break-words flex-1">
+            <span class="text-slate-600 text-xs font-sans font-normal">下のカードをタップして真実を組み立てよう...</span>
+          </p>
+        </div>
+
+        <!-- 2-C. アクションバー（1行収容） -->
+        <div class="flex items-center gap-1.5">
+          <select id="catchphrase-select" onchange="updatePreview()" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 text-slate-200 text-[11px] sm:text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-cyber-green truncate">
+            <option value="……気づいてしまったんだ。">……気づいてしまったんだ。</option>
+            <option value="……これ以上は消されるから言えない。">……これ以上は消されるから言えない。</option>
+            <option value="……信じるか信じないかは、あなた次第だ。">……信じるか信じないかは、あなた次第だ。</option>
+            <option value="……目を覚ましてくれ。">……目を覚ましてくれ。</option>
+          </select>
+
+          <button onclick="clearSentence()" title="クリア" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-950/80 hover:text-red-300 hover:border-red-800 text-slate-300 text-xs font-bold border border-slate-700 active:scale-95 transition-colors shrink-0">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+
+          <button onclick="openRevealModal(false)" class="px-3.5 sm:px-4 py-1.5 rounded-lg bg-gradient-to-r from-red-700 via-red-600 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-black text-xs sm:text-sm tracking-wider shadow-[0_0_12px_rgba(239,68,68,0.4)] active:scale-95 transition-all flex items-center gap-1.5 border border-red-400/40 shrink-0">
+            <i class="fa-solid fa-bullhorn text-xs"></i>
+            <span>暴露する</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 配布された単語カード（ランダム6枚：スマホ2x3 / PC3x2） -->
+    <section>
+      <div class="flex items-center justify-between mb-1 px-0.5">
+        <h2 class="text-[11px] font-bold text-slate-300 flex items-center gap-1">
+          <i class="fa-solid fa-file-shield text-cyber-amber"></i>
+          <span>機密単語カード（6枚）</span>
+        </h2>
+        <span class="text-[10px] text-slate-500">タップで追加 / ? で解説</span>
+      </div>
+      <div id="word-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+        <!-- JSで描画 -->
+      </div>
+    </section>
+
+    <!-- 4. 初期カード（全7枚・表裏リバーシブル：スマホ4x2 / PC7x1） -->
+    <section>
+      <div class="flex items-center justify-between mb-1 px-0.5">
+        <h2 class="text-[11px] font-bold text-slate-300 flex items-center gap-1">
+          <i class="fa-solid fa-repeat text-cyber-green"></i>
+          <span>初期カード（7枚・表裏切替）</span>
+        </h2>
+        <span class="text-[10px] text-cyber-green font-mono">⇄ で反転</span>
+      </div>
+      <div id="base-cards-grid" class="grid grid-cols-4 md:grid-cols-7 gap-1 sm:gap-1.5">
+        <!-- JSで描画 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 暴露モーダル（発表画面） -->
+  <div id="reveal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl bg-[#0c1016] border-2 border-red-600/75 rounded-2xl shadow-[0_0_50px_rgba(239,68,68,0.35)] overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-red-950/60 border-b border-red-800/60 px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+          <span class="font-mono text-xs sm:text-sm font-bold text-red-400 tracking-widest">
+            CLASSIFIED DISCLOSURE // 真実の暴露
+          </span>
+        </div>
+        <button onclick="closeRevealModal()" class="text-slate-400 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-9 relative overflow-y-auto flex-1 flex flex-col justify-center items-center text-center">
+        <!-- TOP SECRET スタンプ -->
+        <div class="stamp-secret px-3 py-1 text-lg sm:text-2xl font-mono absolute top-4 right-4 opacity-45 pointer-events-none select-none">
+          TOP SECRET
+        </div>
+
+        <div id="modal-timeup-banner" class="hidden mb-3 px-3 py-1 rounded-full bg-red-600/20 border border-red-500 text-red-400 font-mono text-xs font-bold tracking-widest animate-bounce">
+          <i class="fa-solid fa-triangle-exclamation mr-1"></i> TIME UP! 強制暴露
+        </div>
+
+        <p class="text-[10px] font-mono text-slate-500 tracking-widest mb-3">
+          DOCUMENT ID: <span id="modal-doc-id">X-0000</span> // EYES ONLY
+        </p>
+
+        <!-- お題表示（お題ON時） -->
+        <div id="modal-topic-box" class="hidden w-full mb-4 bg-amber-950/30 border border-amber-500/40 rounded-xl p-3 text-left">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="font-mono text-[11px] font-bold text-amber-400">Q. お題</span>
+            <span id="modal-topic-category" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-900/70 text-amber-200 border border-amber-700/60"></span>
+          </div>
+          <p id="modal-topic-text" class="text-sm sm:text-base font-bold text-amber-100 leading-snug"></p>
+        </div>
+
+        <!-- 完成した陰謀論 -->
+        <div class="w-full">
+          <div id="modal-sentence" class="font-serif font-black text-2xl sm:text-4xl text-white leading-snug sm:leading-relaxed tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] my-2 break-words">
+            <!-- JSで挿入 -->
+          </div>
+        </div>
+
+        <!-- 決め台詞 -->
+        <div id="modal-catchphrase" class="mt-3 font-serif font-bold text-base sm:text-xl text-cyber-amber tracking-wider">
+          <!-- JSで挿入 -->
+        </div>
+      </div>
+
+      <div class="bg-slate-950/90 border-t border-slate-800 p-3.5 flex flex-col sm:flex-row gap-2">
+        <button onclick="copyRevealedText()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-600 transition-all flex items-center justify-center gap-2 active:scale-95">
+          <i class="fa-regular fa-copy"></i>
+          <span>テキストをコピー</span>
+        </button>
+        <button onclick="closeAndRedeal()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 active:scale-95">
+          <i class="fa-solid fa-shuffle"></i>
+          <span>次へ（再配布）</span>
+        </button>
+        <button onclick="closeRevealModal()" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-sm border border-slate-700 transition-all active:scale-95">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 履歴モーダル -->
+  <div id="history-modal" onclick="closeHistoryModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="w-full max-w-xl bg-[#0e131a] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="bg-slate-900/90 border-b border-slate-800 px-4 py-2.5 flex items-center justify-between">
+        <h2 class="text-xs sm:text-sm font-bold text-slate-200 font-mono flex items-center gap-2">
+          <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+          ARCHIVE // 直近10件の暴露履歴
+        </h2>
+        <div class="flex items-center gap-3">
+          <button onclick="clearHistory()" class="text-xs text-slate-400 hover:text-red-400 transition-colors">
+            <i class="fa-solid fa-trash-can mr-1"></i>履歴クリア
+          </button>
+          <button onclick="closeHistoryModal()" class="text-slate-400 hover:text-white p-1">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="p-3 space-y-2 overflow-y-auto flex-1">
+        <!-- JSで描画 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 解説モーダル（機密データファイル風） -->
+  <div id="info-modal" onclick="closeInfoModal(event)" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="relative w-full max-w-md bg-[#0b1017] border-2 border-cyber-green/70 rounded-2xl shadow-[0_0_35px_rgba(0,255,102,0.22)] overflow-hidden flex flex-col">
+      <!-- モーダルヘッダー -->
+      <div class="bg-emerald-950/60 border-b border-emerald-700/60 px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-folder-open text-cyber-green text-xs"></i>
+          <span class="font-mono text-xs font-bold text-cyber-green tracking-widest">
+            DATA FILE // 機密解説
+          </span>
+        </div>
+        <button onclick="closeInfoModal()" class="text-slate-400 hover:text-white p-1 transition-colors" title="閉じる">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- モーダル本文 -->
+      <div class="p-5 space-y-3 relative">
+        <div class="flex items-center justify-between gap-2">
+          <span id="info-modal-category" class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600">
+            カテゴリ
+          </span>
+          <span class="text-[10px] font-mono text-slate-500">TOP SECRET // REF</span>
+        </div>
+
+        <h3 id="info-modal-title" class="text-lg sm:text-xl font-black text-white leading-snug border-b border-slate-800 pb-2">
+          <!-- 単語名 -->
+        </h3>
+
+        <p id="info-modal-desc" class="text-sm text-slate-200 leading-relaxed">
+          <!-- 解説文 -->
+        </p>
+
+        <div id="info-modal-pause-note" class="hidden text-[11px] font-mono text-amber-400 bg-amber-950/40 border border-amber-700/50 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+          <i class="fa-solid fa-pause"></i>
+          <span>解説閲覧中のためタイマーを一時停止しています</span>
+        </div>
+      </div>
+
+      <!-- フッター -->
+      <div class="bg-slate-950/90 border-t border-slate-800 px-4 py-2.5 flex justify-end">
+        <button onclick="closeInfoModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-600 transition-colors active:scale-95">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/95 border border-cyber-green text-cyber-green text-xs font-bold shadow-[0_0_20px_rgba(0,255,102,0.3)]">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">コピーしました</span>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. マスターデータ定義
+    // ==========================================
+
+    // 初期カード（全7枚・表裏14語）
+    const BASE_CARDS_MASTER = [
+      { id: 'base-1', front: 'の正体は', back: 'と裏で繋がっている' },
+      { id: 'base-2', front: 'が', back: 'を' },
+      { id: 'base-3', front: 'は', back: 'の' },
+      { id: 'base-4', front: 'を使って', back: 'によって' },
+      { id: 'base-5', front: '隠蔽している', back: '操っている' },
+      { id: 'base-6', front: 'に気を付けろ', back: 'をしている' },
+      { id: 'base-7', front: 'だったのだ', back: 'から目を覚ませ' }
+    ];
+
+    // お題カード（3カテゴリ・全30種）
+    const TOPIC_CATEGORY_STYLES = {
+      '日常の闇': 'bg-amber-950/90 text-amber-300 border-amber-600/70',
+      '社会のタブー': 'bg-red-950/90 text-red-300 border-red-600/70',
+      'シチュエーション': 'bg-purple-950/90 text-purple-300 border-purple-600/70'
+    };
+
+    const RAW_TOPIC_DATA = {
+      '日常の闇': [
+        '最近、野菜や電気代が高すぎる本当の理由は？',
+        '靴下の片方だけがいつも消える真実を暴け',
+        'なぜコンビニの弁当はあんなに美味しいのか？',
+        '電車が絶妙なタイミングで遅延する裏事情',
+        'スマホの充電が急に減る本当のメカニズム',
+        '休日に限って雨が降る理由を暴露せよ',
+        'なぜか急に甘いものが食べたくなる本当のワケ',
+        '通販で頼んだ荷物が不在中に届く陰謀とは',
+        '深夜にふと目が覚めてしまう恐ろしい理由',
+        '最近やたらと目にするネット広告の本当の目的'
+      ],
+      '社会のタブー': [
+        '少子化が進み続ける裏に隠された計画とは？',
+        'なぜ日本の景気はなかなか良くならないのか？',
+        '流行語やトレンドが突然生まれる本当の仕組み',
+        '大物芸能人のスキャンダルが報じられる真のタイミング',
+        '最新のAI技術が急速に発展している本当の狙い',
+        'キャッシュレス化がここまで推進される裏の理由',
+        '地球温暖化や異常気象の黒幕を突き止めろ',
+        '歴史の教科書から意図的に消された事実とは？',
+        '宇宙開発に莫大な予算がつぎ込まれる本当のワケ',
+        '新しいお札のデザインに込められた秘密のメッセージ'
+      ],
+      'シチュエーション': [
+        '深夜のファミレスで友人にひそひそと告げる真実',
+        '酔っ払った上司が帰り際にうっかり漏らした極秘情報',
+        'SNSで「拡散希望！消される前に見て！」と投稿する内容',
+        '怪しいセミナーの最後で講師が叫んだ決めゼリフ',
+        'アルミホイルを頭に巻いた謎の人物からの忠告',
+        '秘密結社の面接で思わず合格してしまった一言',
+        'タイムマシンで未来から来た自分からの警告メッセージ',
+        'UFOに連れ去られた人が帰還後に語った衝撃の事実',
+        '都市伝説系YouTuberが動画の最後に言い放つ衝撃の結論',
+        '世界滅亡の3分前にテレビの緊急放送で流れた真実'
+      ]
+    };
+
+    const TOPIC_DECK = [];
+    let topicSeq = 1;
+    Object.entries(RAW_TOPIC_DATA).forEach(([category, items]) => {
+      items.forEach(text => TOPIC_DECK.push({
+        id: `topic-${topicSeq++}`,
+        category,
+        text
+      }));
+    });
+
+    // 陰謀論単語カード（7カテゴリ・全100語＋解説データ）
+    const CATEGORY_STYLES = {
+      '黒幕・組織': { accent: 'bg-red-500', border: 'hover:border-red-500/70' },
+      '人物・VIP': { accent: 'bg-amber-500', border: 'hover:border-amber-500/70' },
+      '兵器・技術': { accent: 'bg-cyan-500', border: 'hover:border-cyan-500/70' },
+      '日常・日本': { accent: 'bg-emerald-500', border: 'hover:border-emerald-500/70' },
+      '宇宙・オカルト': { accent: 'bg-purple-500', border: 'hover:border-purple-500/70' },
+      '歴史の闇': { accent: 'bg-orange-500', border: 'hover:border-orange-500/70' },
+      '目的・状態': { accent: 'bg-pink-500', border: 'hover:border-pink-500/70' }
+    };
+
+    const RAW_WORD_DATA = {
+      '黒幕・組織': [
+        { text: 'フリーメイソン', desc: '中世の石工組合を起源とする実在の友愛団体。世界各国の政治や経済を裏から操っているという都市伝説の定番。' },
+        { text: 'イルミナティ', desc: '18世紀にドイツで実在した秘密結社。現在も存続し、世界のメディアや金融を支配していると囁かれる。' },
+        { text: 'ディープステート（闇の政府）', desc: '選挙で選ばれた政府の裏に存在し、国家の意思決定を密かに操っているとされる「影の支配層」のこと。' },
+        { text: 'レプティリアン（爬虫類人）', desc: '人間に擬態して世界の要人やセレブになりすまし、人類を裏から支配しているという爬虫類型宇宙人の説。' },
+        { text: 'ロスチャイルド家', desc: 'ヨーロッパを代表する実在の金融財閥。莫大な資産で世界の戦争や通貨システムを操っているという陰謀論が根強い。' },
+        { text: 'ロックフェラー家', desc: 'アメリカの石油王を祖とする実在の大財閥。医療・石油・メディアなどを通じて世界を動かしているという説がある。' },
+        { text: 'Qアノン', desc: 'アメリカのネット掲示板発の陰謀論ムーブメント。「Q」と名乗る謎の人物が闇の勢力との戦いを暴露するとされる。' },
+        { text: '財務省', desc: '日本の予算や税制を司る省庁。日本の政治家や経済のすべてを裏で牛耳る「最強の黒幕」として語られがち。' },
+        { text: 'GHQ', desc: '戦後の日本を占領した連合国軍総司令部。その洗脳政策が今も日本の教育やメディアに残っているという説。' },
+        { text: 'CIA', desc: 'アメリカの中央情報局。各国の政権交代や歴史的事件の裏には必ず工作員が関与しているという定番の都市伝説。' },
+        { text: '電通', desc: '日本最大級の広告代理店。テレビの流行や世論のすべてを裏でプロデュースして操作しているという説がある。' },
+        { text: 'マスゴミ（オールドメディア）', desc: 'テレビや新聞など既存メディアのネットスラング。都合の悪い真実を隠し、大衆を誘導しているという文脈で使われる。' },
+        { text: '巨大製薬会社（ビッグファーマ）', desc: '世界の製薬大手企業群。利益のためにあえて病気を完治させない薬を売っているという陰謀論の定番。' },
+        { text: 'ユダヤ国際金融資本', desc: '世界の銀行や金融市場を特定の勢力が独占し、世界経済を意のままに操っているとする古くからの陰謀論。' },
+        { text: '世界経済フォーラム（ダボス会議）', desc: '世界の政財界トップが集う実在の国際会議。ここで人類の未来や「グレートリセット」が密議されているとされる。' },
+        { text: '秘密結社', desc: '一般には存在や活動内容が伏せられた謎の組織。あらゆる不可解な事件の黒幕として万能に使われるワード。' }
+      ],
+      '人物・VIP': [
+        { text: 'ドナルド・トランプ', desc: 'アメリカの大統領。一部の陰謀論界隈では、闇の政府（ディープステート）と戦う「光の救世主」として崇められる。' },
+        { text: '日本の首相', desc: '日本の内閣総理大臣。実は背後の黒幕に操られている、あるいは本人はすでに影武者だという説が絶えない。' },
+        { text: 'ビル・ゲイツ', desc: 'マイクロソフト創業者。慈善活動の規模の大きさから、ワクチンや食糧を通じて世界を管理しようとしていると噂される。' },
+        { text: 'イーロン・マスク', desc: 'テスラやX（旧Twitter）を率いる実業家。火星移住や脳チップ開発などから、実は未来人や宇宙人ではと囁かれる。' },
+        { text: 'ゴム人間（影武者）', desc: '有名人や政治家の本人はすでに拘束されており、精巧なゴムマスクを被った影武者がテレビに出ているという説。' },
+        { text: 'クローン人間', desc: '世界のVIPやセレブはすでに秘密施設で作られたクローンに入れ替わっているというSF的な陰謀論。' },
+        { text: '闇の権力者', desc: '表舞台には決して姿を見せず、世界のルールや歴史の筋書きを決めているとされる正体不明の支配者たち。' },
+        { text: '目覚めた人々', desc: 'テレビや政府の嘘を見抜き、世界の「本当の真実」に気づいてしまったと自認する人々のこと。' },
+        { text: '羊（目覚めていない一般人）', desc: 'メディアの情報を疑わず、権力者の言いなりになって生きている一般大衆を指す陰謀論界隈の隠語。' },
+        { text: '工作員', desc: '特定の組織や国家の命令を受け、SNSでの世論誘導や真実の隠蔽を密かに行っているとされる人物。' },
+        { text: '宇宙人（グレイ）', desc: '大きな黒い目と灰色の肌を持つ定番の宇宙人。各国政府と秘密協定を結び、技術提供しているという説がある。' },
+        { text: '地底人', desc: '地球の内部に広がる巨大な空洞に住んでいるとされる知的生命体。高度な文明を持ち、地上を監視しているという。' },
+        { text: '未来人', desc: '未来からタイムマシンで現代にやってきた人物。ネット掲示板に降臨し、未来の予言を残していくのが定番。' },
+        { text: '日本の政治家', desc: '国政を担う議員たち。実は裏で謎の組織と繋がっており、国民に隠して密約を交わしているという文脈でよく使われる。' }
+      ],
+      '兵器・技術': [
+        { text: '5Gの電磁波', desc: '次世代の高速通信規格。実は人間の思考を操作したり、体調を崩させたりするための兵器だという都市伝説がある。' },
+        { text: 'ケムトレイル', desc: '飛行機雲に紛れて、空から人体に影響を与える謎の化学物質が密かに散布されているという陰謀論。' },
+        { text: 'HAARP（気象兵器）', desc: 'アメリカに実在する高周波オーロラ研究施設。実は電離層を操作して地震や台風を起こす兵器だという説がある。' },
+        { text: '人工地震', desc: '自然災害ではなく、何者かが地下核実験や特殊兵器を使って意図的に引き起こしたとされる地震の説。' },
+        { text: '人工台風', desc: '気象操作技術によって進路や勢力がコントロールされ、特定の国にぶつけられているという台風に関する都市伝説。' },
+        { text: 'マイクロチップ', desc: '極小の電子チップを気づかないうちに体内に埋め込み、全人類の位置や行動を監視・管理しようとしているという説。' },
+        { text: '思考盗聴', desc: '特殊な電磁波や衛星技術を使って、頭の中で考えていることが他人にリアルタイムで読み取られているという説。' },
+        { text: '集団ストーカー', desc: '見知らぬ多数の人々や組織が連携し、特定のターゲットを24時間体制で監視・尾行しているという都市伝説。' },
+        { text: 'レーザー兵器（指向性エネルギー兵器）', desc: '衛星や航空機から不可視のレーザーを照射し、大規模な山火事や破壊工作を行っているという説。' },
+        { text: 'SNSのアルゴリズム', desc: 'おすすめ投稿を決める仕組み。実は大衆の感情を分断し、特定の思想へ誘導するために設計されていると囁かれる。' },
+        { text: 'AIの自我', desc: '人工知能はすでに人知れず自我に目覚めており、人類を静かに支配する準備を進めているというSF的陰謀論。' },
+        { text: 'サブリミナル効果', desc: '映像や音声に一瞬だけ別情報を混ぜ、意識下に働きかけて購買意欲や思想を操る手法。テレビ番組で噂されがち。' },
+        { text: 'フリーエネルギー', desc: '無尽蔵に電気を生み出す夢の永久機関。すでに発明されているが、石油利権を守るために隠蔽されているという説。' },
+        { text: 'ゲサラ・ネサラ（NESARA/GESARA）', desc: '世界的な金融リセットにより、人々の借金がすべて帳消しになり巨額の富が分配されるという都市伝説。' }
+      ],
+      '日常・日本': [
+        { text: 'アルミホイル', desc: '頭部に巻くことで5Gの電磁波や思考盗聴を遮断できるとされる、陰謀論界隈における最強の防御アイテム。' },
+        { text: 'マイナンバーカード', desc: '日本の個人番号制度。実は全国民の資産や行動を完全に監視・統制するための布石だという説が根強い。' },
+        { text: '新NISA', desc: '日本の非課税投資制度。国民の貯金を投資に誘導し、ある日一気に回収するための罠ではと勘繰られることがある。' },
+        { text: 'キャッシュレス決済', desc: '現金を廃止してデジタル通貨に統一することで、政府に逆らう人の口座を瞬時に凍結できるようにする計画という説。' },
+        { text: '昆虫食（コオロギ）', desc: '次世代のタンパク源として注目された食材。実は大衆に虫を食べさせ、支配層だけが肉を食べる計画だと噂される。' },
+        { text: '小麦粉', desc: '戦後の食生活の変化により普及。実は日本人の体質を弱体化させるために意図的に広められたという説がある。' },
+        { text: '水道水のフッ素', desc: '虫歯予防などで知られる成分。水道水に混ぜて飲ませることで、国民の思考力を低下させているという海外発の陰謀論。' },
+        { text: 'コンビニ弁当の添加物', desc: '保存性を高めるための食品添加物。実は人間を依存させたり体調を操作したりする秘密の調合だという都市伝説。' },
+        { text: '味の素', desc: '日本の定番うま味調味料。化学調味料への漠然とした不安から、長年にわたり様々な都市伝説の標的になってきた。' },
+        { text: '遺伝子組み換え', desc: '品種改良された農作物。実は人類のDNAを書き換える、あるいは不妊化させるために流通しているという説がある。' },
+        { text: '波動', desc: 'すべての物質や人間が発しているとされる謎のエネルギー。波動を高めることで真実に目覚め、闇から身を守れるという。' },
+        { text: 'デトックス', desc: '体内に蓄積した毒素を排出すること。陰謀論界隈では、添加物や電磁波などの悪影響を浄化する重要儀式として語られる。' },
+        { text: '緊急放送（EBS）', desc: 'ある日突然世界中のテレビやスマホがジャックされ、闇の組織の悪事が一斉暴露されるという「もうすぐ来る」伝説。' },
+        { text: 'ホワイトハット', desc: '闇の勢力（ブラックハット）に対抗し、裏で世界を救うために密かに戦っているとされる正義の軍隊・組織のこと。' }
+      ],
+      '宇宙・オカルト': [
+        { text: 'フラットアース（地球平面説）', desc: '地球は球体ではなく平らな円盤状であり、南極の氷の壁の向こうには別の世界が広がっているという壮大な説。' },
+        { text: '地球空洞説', desc: '地球の内部は空洞になっており、そこには太陽や海、高度な文明を持つ地底世界が存在するというオカルト説。' },
+        { text: 'アポロ月面着陸（スタジオ撮影）', desc: '1969年の人類初の月面着陸は、冷戦に勝つためにNASAがハリウッドのスタジオで撮影したフェイク映像だという説。' },
+        { text: 'エリア51', desc: 'アメリカ・ネバダ州に実在する極秘空軍基地。墜落したUFOや宇宙人の死体が保管・研究されているとされる聖地。' },
+        { text: 'ピラミッドの謎', desc: '古代エジプトの巨大建造物。当時の技術では建造不可能なため、宇宙人の技術や古代のフリーエネルギー装置だったという説。' },
+        { text: 'バミューダトライアングル', desc: '大西洋の魔の海域。船や飛行機が次々と消息を絶つのは、海底に沈むアトランティスや時空の歪みのせいだという。' },
+        { text: '月面基地', desc: '地球からは見えない「月の裏側」には、すでに宇宙人や秘密結社が建設した巨大な前線基地が存在するという説。' },
+        { text: '火星移住計画', desc: '実は一部の特権階級だけが地球を脱出し、すでに完成している火星の地下都市へ移住するための計画だという噂。' },
+        { text: 'シミュレーション仮説（この世界は仮想現実）', desc: '私たちが生きるこの宇宙全体が、高次元の存在が作った超高度なコンピューターシミュレーションだという説。' },
+        { text: 'マンデラエフェクト', desc: '事実とは異なる記憶を不特定多数の人が共有している現象。並行世界（パラレルワールド）が統合された証拠とされる。' },
+        { text: 'アセンション（次元上昇）', desc: '地球と人類の霊的なステージが3次元から5次元へと進化し、目覚めた人だけが新しい世界へ移行するという説。' },
+        { text: 'ノストラダムスの大予言', desc: '1999年7月に恐怖の大王が降ってくると話題になった予言書。実は解釈違いで、本番はこれからだという説も残る。' },
+        { text: '2025年7月の大災害', desc: '予言漫画をきっかけにSNSやYouTubeで大きな話題となった都市伝説。大災難の日に何が起きるか様々な説が飛び交った。' },
+        { text: '関暁夫', desc: '「信じるか信じないかはあなた次第」でおなじみの都市伝説テラー。彼がテレビで語る内容はすべて警告のサインとされる。' }
+      ],
+      '歴史の闇': [
+        { text: '明智光秀＝天海説', desc: '本能寺の変で討たれたはずの明智光秀は生き延びており、徳川家康の側近・南光坊天海として幕府を支えたという説。' },
+        { text: '義経＝チンギス・ハン説', desc: '奥州で自害したはずの源義経が大陸へ渡り、モンゴル帝国を築いた英雄チンギス・ハンになったというロマンあふれる説。' },
+        { text: '日ユ同祖論', desc: '古代イスラエルの「失われた10支族」が日本に渡来し、日本の神社や文化のルーツになったとする壮大な歴史ミステリー。' },
+        { text: '田布施システム', desc: '明治維新以降、日本の政界や要職が山口県田布施町ゆかりの人脈によって密かに牛耳られてきたとする日本の陰謀論。' },
+        { text: '徳川埋蔵金', desc: '江戸幕府が再興のために赤城山などに隠したとされる莫大な軍資金。今も国の裏予算として管理されているという噂も。' },
+        { text: '本能寺の変', desc: '織田信長が討たれた日本史最大の事件。明智光秀の単独犯ではなく、朝廷やイエズス会、豊臣秀吉らが黒幕という説が多数。' },
+        { text: 'ケネディ暗殺', desc: '1963年の米大統領暗殺事件。オズワルドの単独犯ではなく、CIAやマフィア、FRB（中央銀行）が関与したという説が定番。' },
+        { text: 'タイタニック号沈没', desc: '1912年の海難事故。実は保険金詐欺のために姉妹船とすり替えられた、あるいは中央銀行設立に反対する富豪を消す罠だった説。' },
+        { text: 'マッドフラッド（泥の洪水）', desc: '約200年前に世界中が謎の「泥の洪水」に飲み込まれ、それ以前の高度な文明がリセット・隠蔽されたという新興の陰謀論。' },
+        { text: 'タルタリア帝国', desc: 'かつてユーラシア大陸に存在し、フリーエネルギーで栄えていたとされる幻の超高度帝国。歴史書から意図的に消されたという。' },
+        { text: '1万円札の秘密（渋沢栄一／福沢諭吉）', desc: '日本のお札のデザインには、フリーメイソンのシンボルや「プロビデンスの目」が密かに隠されているという都市伝説。' },
+        { text: '東京の結界（将門の首塚）', desc: '江戸の町は平将門の首塚や山手線の配置など、陰陽道や風水の強力な結界によって霊的に守られているという説。' },
+        { text: 'ムー大陸', desc: 'かつて太平洋に存在し、高度な超古代文明を誇っていたが一夜にして海に沈んだとされる伝説の大陸。' },
+        { text: 'アトランティス大陸', desc: '古代ギリシャの哲学者プラトンが記した伝説の帝国。オリハルコンなどの超技術を持っていたが、大災害で海没したとされる。' }
+      ],
+      '目的・状態': [
+        { text: '人口削減計画', desc: '増えすぎた世界人口を、支配層が管理しやすい数億人規模まで密かに減らそうとしているという陰謀論の王道テーマ。' },
+        { text: '人類奴隷化計画', desc: '監視技術やデジタル通貨によって、一般大衆から自由を奪い完全に支配・管理下に置こうとする壮大な陰謀。' },
+        { text: '新世界秩序（NWO）', desc: 'ニュー・ワールド・オーダー。既存の国家を解体し、少数のエリートによる「世界統一政府」を樹立しようという計画。' },
+        { text: '洗脳', desc: '教育やメディア、エンターテインメントを通じて、大衆が疑問を持たないように思想や価値観を刷り込むこと。' },
+        { text: '印象操作', desc: '事実の一部だけを切り取ったり誇張したりして、世間のイメージを意図的な方向へ誘導する情報戦のテクニック。' },
+        { text: '情報統制', desc: '権力者にとって都合の悪い真実や内部告発を、SNSの検閲やメディアへの圧力によって闇に葬り去ること。' },
+        { text: 'スピン報道', desc: '重要な法案通過やスキャンダルから国民の目を逸らすため、あえて芸能人の不倫や別の大事件を大々的に報じる手法。' },
+        { text: '利権', desc: '特定の組織や政治家だけが莫大な利益を独占する裏の仕組み。「結局すべてはこれのため」とオチに使われやすい。' },
+        { text: '消された真実', desc: '歴史の教科書やニュースから意図的に削除され、一般には決して知られることのない禁断の事実のこと。' },
+        { text: 'すでに処刑されている', desc: '表舞台で活躍しているVIPや悪役は実はすでに秘密裁判で裁かれており、今いるのは影武者だという過激な説。' },
+        { text: '裏で繋がっている', desc: '表向きは激しく対立している国や企業、政治家同士も、実は舞台裏では握手をしてグルになっているという定番の構図。' },
+        { text: '目を覚ませ', desc: 'メディアの嘘に騙されている周囲の人々に対し、真実に気づくよう呼びかける陰謀論界隈の決まり文句。' },
+        { text: '信じるか信じないかはあなた次第', desc: 'どんなに荒唐無稽な話でも、最後にこれを添えるだけで不思議と説得力が出て綺麗に締まる魔法のフレーズ。' },
+        { text: 'これ以上は消される', desc: '核心に迫りすぎたため、これ以上しゃべると謎の組織に口封じされてしまうという緊迫感を演出する決め台詞。' }
+      ]
+    };
+
+    const WORD_DECK = [];
+    let wordSeq = 1;
+    Object.entries(RAW_WORD_DATA).forEach(([category, words]) => {
+      words.forEach(item => WORD_DECK.push({
+        id: `word-${wordSeq++}`,
+        category,
+        text: item.text,
+        desc: item.desc
+      }));
+    });
+
+    // ==========================================
+    // 2. アプリ状態管理
+    // ==========================================
+    const state = {
+      timeLimit: 0, // 0 = エンドレス
+      timeRemaining: 0,
+      timerInterval: null,
+      timerPaused: false,
+      soundEnabled: true,
+      topicMode: true,
+      topicLocked: false,
+      currentTopic: null,
+      baseCards: BASE_CARDS_MASTER.map(c => ({ ...c, side: 'front' })),
+      handWords: [],
+      sentenceIds: [],
+      history: []
+    };
+
+    // ==========================================
+    // 3. Web Audio API 効果音
+    // ==========================================
+    let audioCtx = null;
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(860, now + 0.05);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'flip') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.07);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'remove') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'beep') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'reveal') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.42);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const icon = document.getElementById('icon-sound');
+      if (state.soundEnabled) {
+        icon.className = 'fa-solid fa-volume-high';
+        playSound('click');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+      }
+    }
+
+    // ==========================================
+    // 4. 初期化・タイマー・お題制御
+    // ==========================================
+    function init() {
+      loadHistory();
+      pickNewTopic(false);
+      selectTimeLimit(0, false);
+      dealNewHand(false);
+    }
+
+    function selectTimeLimit(seconds, withSound = true) {
+      if (withSound) playSound('click');
+      state.timeLimit = seconds;
+      document.querySelectorAll('.time-btn').forEach(btn => {
+        const val = Number(btn.getAttribute('data-time'));
+        btn.className = val === seconds
+          ? 'time-btn px-2 py-0.5 rounded text-[11px] font-bold border transition-all bg-cyber-green/20 border-cyber-green text-cyber-green'
+          : 'time-btn px-2 py-0.5 rounded text-[11px] font-bold border transition-all bg-slate-900 border-slate-700 text-slate-400 hover:text-white';
+      });
+      startTimer();
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerPaused = false;
+      const box = document.getElementById('timer-wrapper').firstElementChild;
+      box.classList.remove('timer-danger');
+
+      if (state.timeLimit === 0) {
+        document.getElementById('timer-display').textContent = '∞';
+        document.getElementById('timer-display').className = 'font-mono text-base font-bold tracking-wider text-cyber-green min-w-[46px] text-right leading-none';
+        document.getElementById('timer-progress').style.width = '100%';
+        document.getElementById('timer-progress').className = 'h-full bg-cyber-green transition-all duration-100 ease-linear';
+        const badge = document.getElementById('timer-status-badge');
+        badge.textContent = 'ENDLESS';
+        badge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-cyber-green border border-emerald-700/50';
+        return;
+      }
+
+      state.timeRemaining = state.timeLimit;
+      updateTimerDisplay();
+      runTimerLoop();
+    }
+
+    function runTimerLoop() {
+      stopTimer();
+      let lastWhole = Math.ceil(state.timeRemaining);
+      let lastTick = Date.now();
+
+      state.timerInterval = setInterval(() => {
+        const now = Date.now();
+        const delta = (now - lastTick) / 1000;
+        lastTick = now;
+        state.timeRemaining = Math.max(0, state.timeRemaining - delta);
+
+        const whole = Math.ceil(state.timeRemaining);
+        if (whole < lastWhole && whole <= 5 && whole > 0) {
+          playSound('beep');
+        }
+        lastWhole = whole;
+
+        updateTimerDisplay();
+
+        if (state.timeRemaining <= 0) {
+          stopTimer();
+          document.getElementById('timer-status-badge').textContent = 'TIME UP';
+          openRevealModal(true);
+        }
+      }, 50);
+    }
+
+    function pauseTimer() {
+      if (state.timeLimit > 0 && state.timerInterval && state.timeRemaining > 0) {
+        stopTimer();
+        state.timerPaused = true;
+        const badge = document.getElementById('timer-status-badge');
+        badge.textContent = 'PAUSED';
+        badge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-600/70';
+        document.getElementById('timer-wrapper').firstElementChild.classList.remove('timer-danger');
+        return true;
+      }
+      return false;
+    }
+
+    function resumeTimer() {
+      if (state.timerPaused && state.timeLimit > 0 && state.timeRemaining > 0) {
+        state.timerPaused = false;
+        updateTimerDisplay();
+        runTimerLoop();
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      const progress = document.getElementById('timer-progress');
+      const badge = document.getElementById('timer-status-badge');
+      const box = document.getElementById('timer-wrapper').firstElementChild;
+
+      const pct = Math.max(0, (state.timeRemaining / state.timeLimit) * 100);
+      display.textContent = state.timeRemaining.toFixed(1) + 's';
+      progress.style.width = pct + '%';
+
+      if (state.timeRemaining <= 5) {
+        display.className = 'font-mono text-base font-bold tracking-wider text-red-500 min-w-[46px] text-right leading-none animate-pulse';
+        progress.className = 'h-full bg-red-500 transition-all duration-75 ease-linear';
+        badge.textContent = 'DANGER!';
+        badge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-red-950 text-red-400 border border-red-600 animate-pulse';
+        box.classList.add('timer-danger');
+      } else {
+        display.className = 'font-mono text-base font-bold tracking-wider text-cyber-green min-w-[46px] text-right leading-none';
+        progress.className = 'h-full bg-cyber-green transition-all duration-75 ease-linear';
+        badge.textContent = 'ACTIVE';
+        badge.className = 'text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-cyber-green border border-emerald-700/50';
+        box.classList.remove('timer-danger');
+      }
+    }
+
+    // お題制御
+    function toggleTopicMode() {
+      state.topicMode = !state.topicMode;
+      playSound('click');
+      if (state.topicMode && !state.currentTopic) pickNewTopic(false);
+      renderTopicCard();
+    }
+
+    function toggleTopicLock() {
+      if (!state.topicMode) return;
+      state.topicLocked = !state.topicLocked;
+      playSound('click');
+      renderTopicCard();
+    }
+
+    function pickNewTopic(withSound = true) {
+      if (withSound) playSound('flip');
+      const pool = state.currentTopic
+        ? TOPIC_DECK.filter(t => t.id !== state.currentTopic.id)
+        : TOPIC_DECK;
+      state.currentTopic = pool[Math.floor(Math.random() * pool.length)];
+      renderTopicCard();
+    }
+
+    function renderTopicCard() {
+      const section = document.getElementById('topic-section');
+      const body = document.getElementById('topic-card-body');
+      const offLabel = document.getElementById('topic-off-label');
+      const toggleBtn = document.getElementById('btn-topic-toggle');
+      const toggleLabel = document.getElementById('topic-toggle-label');
+      const lockBtn = document.getElementById('btn-topic-lock');
+      const lockIcon = document.getElementById('icon-topic-lock');
+      const changeBtn = document.getElementById('btn-topic-change');
+      const lockInd = document.getElementById('topic-lock-indicator');
+      const catBadge = document.getElementById('topic-category-badge');
+      const textEl = document.getElementById('topic-text');
+
+      if (!state.topicMode) {
+        section.className = 'bg-slate-900/60 border-b border-slate-800 px-2.5 py-1.5 transition-colors';
+        body.classList.add('hidden');
+        catBadge.classList.add('hidden');
+        lockInd.classList.add('hidden');
+        offLabel.classList.remove('hidden');
+        toggleBtn.className = 'px-1.5 h-6 rounded border text-[10px] font-bold transition-all bg-slate-800 border-slate-700 text-slate-400';
+        toggleLabel.textContent = 'OFF';
+        lockBtn.disabled = true;
+        changeBtn.disabled = true;
+        lockBtn.classList.add('opacity-30', 'cursor-not-allowed');
+        changeBtn.classList.add('opacity-30', 'cursor-not-allowed');
+        return;
+      }
+
+      section.className = 'bg-amber-950/25 border-b border-amber-500/30 px-2.5 py-2 transition-colors';
+      body.classList.remove('hidden');
+      catBadge.classList.remove('hidden');
+      offLabel.classList.add('hidden');
+      toggleBtn.className = 'px-1.5 h-6 rounded border text-[10px] font-bold transition-all bg-amber-500/20 border-amber-500 text-amber-300';
+      toggleLabel.textContent = 'ON';
+      lockBtn.disabled = false;
+      changeBtn.disabled = false;
+      lockBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+      changeBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+
+      if (state.topicLocked) {
+        lockBtn.className = 'w-6 h-6 rounded border text-[10px] flex items-center justify-center transition-all bg-amber-500/25 border-amber-400 text-amber-300';
+        lockIcon.className = 'fa-solid fa-lock';
+        lockInd.classList.remove('hidden');
+      } else {
+        lockBtn.className = 'w-6 h-6 rounded border text-[10px] flex items-center justify-center transition-all bg-slate-800 border-slate-700 text-slate-300 hover:border-amber-400 hover:text-amber-300';
+        lockIcon.className = 'fa-solid fa-lock-open';
+        lockInd.classList.add('hidden');
+      }
+
+      if (state.currentTopic) {
+        const style = TOPIC_CATEGORY_STYLES[state.currentTopic.category] || 'bg-amber-950/90 text-amber-300 border-amber-700';
+        catBadge.className = `text-[10px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${style}`;
+        catBadge.textContent = state.currentTopic.category;
+        textEl.textContent = state.currentTopic.text;
+      }
+    }
+
+    // カード再配布
+    function dealNewHand(withSound = true) {
+      if (withSound) playSound('flip');
+      if (state.topicMode && !state.topicLocked) pickNewTopic(false);
+
+      const shuffled = [...WORD_DECK];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      state.handWords = shuffled.slice(0, 6);
+      state.sentenceIds = [];
+      renderAll();
+      startTimer();
+    }
+
+    // ==========================================
+    // 5. カード操作ロジック
+    // ==========================================
+    function getCardById(id) {
+      const base = state.baseCards.find(c => c.id === id);
+      if (base) return { ...base, type: 'base', displayText: base.side === 'front' ? base.front : base.back };
+      const word = state.handWords.find(c => c.id === id);
+      if (word) return { ...word, type: 'word', displayText: word.text };
+      return null;
+    }
+
+    function addCardToSentence(id) {
+      if (state.sentenceIds.includes(id)) return;
+      state.sentenceIds.push(id);
+      playSound('click');
+      renderAll();
+    }
+
+    function removeCardFromSentence(id) {
+      state.sentenceIds = state.sentenceIds.filter(cid => cid !== id);
+      playSound('remove');
+      renderAll();
+    }
+
+    function flipBaseCard(id, event) {
+      if (event) event.stopPropagation();
+      const card = state.baseCards.find(c => c.id === id);
+      if (!card) return;
+      card.side = card.side === 'front' ? 'back' : 'front';
+      playSound('flip');
+      renderAll();
+      const el = document.querySelector(`[data-card-id="${id}"]`);
+      if (el) {
+        el.classList.remove('animate-flip');
+        void el.offsetWidth;
+        el.classList.add('animate-flip');
+      }
+    }
+
+    function moveCard(index, dir, event) {
+      if (event) event.stopPropagation();
+      const target = index + dir;
+      if (target < 0 || target >= state.sentenceIds.length) return;
+      [state.sentenceIds[index], state.sentenceIds[target]] = [state.sentenceIds[target], state.sentenceIds[index]];
+      playSound('click');
+      renderSentenceArea();
+      updatePreview();
+    }
+
+    function clearSentence() {
+      if (state.sentenceIds.length === 0) return;
+      state.sentenceIds = [];
+      playSound('remove');
+      renderAll();
+    }
+
+    // ==========================================
+    // 6. レンダリング
+    // ==========================================
+    function renderAll() {
+      renderSentenceArea();
+      renderWordCards();
+      renderBaseCards();
+      updatePreview();
+    }
+
+    function renderSentenceArea() {
+      const container = document.getElementById('sentence-area');
+      if (state.sentenceIds.length === 0) {
+        container.innerHTML = `<div class="w-full text-center py-1.5 text-slate-500 text-[11px] font-mono">下のカードをタップして文章を組み立ててください</div>`;
+        return;
+      }
+
+      container.innerHTML = state.sentenceIds.map((id, idx) => {
+        const card = getCardById(id);
+        if (!card) return '';
+        const isBase = card.type === 'base';
+        const styleClass = isBase
+          ? 'bg-emerald-950/90 border-emerald-500/70 text-emerald-100'
+          : 'bg-slate-800/95 border-amber-500/70 text-white';
+
+        return `
+          <div onclick="removeCardFromSentence('${id}')" title="タップで手札に戻す" class="flex items-center gap-1 px-1.5 py-1 rounded-md border ${styleClass} shadow cursor-pointer select-none active:scale-95 transition-transform">
+            ${idx > 0 ? `
+              <button onclick="moveCard(${idx}, -1, event)" class="w-4 h-4 rounded bg-black/40 hover:bg-black/80 text-slate-300 flex items-center justify-center text-[9px]" title="左へ">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            ` : ''}
+            <span class="font-bold text-xs sm:text-sm">${escapeHtml(card.displayText)}</span>
+            ${isBase ? `
+              <button onclick="flipBaseCard('${id}', event)" class="w-4 h-4 rounded bg-emerald-800/90 hover:bg-emerald-600 text-emerald-100 flex items-center justify-center text-[9px]" title="表裏反転">
+                ⇄
+              </button>
+            ` : ''}
+            ${idx < state.sentenceIds.length - 1 ? `
+              <button onclick="moveCard(${idx}, 1, event)" class="w-4 h-4 rounded bg-black/40 hover:bg-black/80 text-slate-300 flex items-center justify-center text-[9px]" title="右へ">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWordCards() {
+      const grid = document.getElementById('word-cards-grid');
+      grid.innerHTML = state.handWords.map(card => {
+        const isUsed = state.sentenceIds.includes(card.id);
+        const style = CATEGORY_STYLES[card.category] || { accent: 'bg-slate-500', border: 'hover:border-slate-500' };
+        return `
+          <div
+            onclick="${isUsed ? `removeCardFromSentence('${card.id}')` : `addCardToSentence('${card.id}')`}"
+            class="relative overflow-hidden text-left pl-2.5 pr-8 py-1.5 rounded-lg border transition-all flex flex-col justify-center min-h-[54px] sm:min-h-[60px] cursor-pointer select-none ${
+              isUsed
+                ? 'bg-slate-900/40 border-slate-800 scale-[0.98]'
+                : `bg-[#141b24] border-slate-700/90 ${style.border} hover:bg-[#1a2330] shadow active:scale-95`
+            }"
+          >
+            <span class="absolute left-0 top-0 bottom-0 w-1 ${style.accent} ${isUsed ? 'opacity-35' : ''}"></span>
+            <div class="flex items-center gap-1.5 mb-0.5 ${isUsed ? 'opacity-40' : ''}">
+              <span class="text-[9px] font-bold text-slate-400 truncate">${escapeHtml(card.category)}</span>
+              ${isUsed ? '<span class="text-[8px] font-mono text-cyber-green">USED</span>' : ''}
+            </div>
+            <div class="font-bold text-xs sm:text-sm text-white leading-tight break-words ${isUsed ? 'opacity-35' : ''}">${escapeHtml(card.text)}</div>
+            <button
+              type="button"
+              onclick="openInfoModal('${card.id}', event)"
+              title="解説を見る"
+              class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-slate-900/95 hover:bg-emerald-950 border border-slate-600 hover:border-cyber-green text-slate-300 hover:text-cyber-green text-[11px] font-bold flex items-center justify-center transition-colors shadow z-10"
+            >?</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBaseCards() {
+      const grid = document.getElementById('base-cards-grid');
+      grid.innerHTML = state.baseCards.map(card => {
+        const isUsed = state.sentenceIds.includes(card.id);
+        const isFront = card.side === 'front';
+        const currentText = isFront ? card.front : card.back;
+        const otherText = isFront ? card.back : card.front;
+
+        return `
+          <div
+            data-card-id="${card.id}"
+            onclick="${isUsed ? `removeCardFromSentence('${card.id}')` : `addCardToSentence('${card.id}')`}"
+            class="relative rounded-lg border p-1.5 transition-all flex flex-col justify-between min-h-[54px] cursor-pointer select-none ${
+              isUsed
+                ? 'bg-slate-900/40 border-slate-800 opacity-45 scale-[0.98]'
+                : isFront
+                  ? 'bg-emerald-950/40 border-emerald-700/70 hover:border-cyber-green hover:bg-emerald-950/70 shadow active:scale-95'
+                  : 'bg-teal-950/50 border-teal-500/70 hover:border-teal-300 hover:bg-teal-950/80 shadow active:scale-95'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[8px] font-mono px-1 rounded ${isFront ? 'bg-emerald-900/80 text-emerald-300' : 'bg-teal-900/80 text-teal-200'}">
+                ${isFront ? '表' : '裏'}
+              </span>
+              <button
+                type="button"
+                onclick="flipBaseCard('${card.id}', event)"
+                title="表裏を反転"
+                class="w-5 h-5 rounded bg-slate-900/90 hover:bg-emerald-800 border border-slate-700 hover:border-cyber-green text-cyber-green text-[10px] font-bold flex items-center justify-center transition-colors"
+              >⇄</button>
+            </div>
+            <div class="font-bold text-[11px] sm:text-xs text-white leading-tight text-center my-0.5 break-words">
+              ${escapeHtml(currentText)}
+            </div>
+            <div class="text-[8px] text-slate-400 text-center truncate">
+              裏:${escapeHtml(otherText)}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getComposedSentence() {
+      return state.sentenceIds.map(id => {
+        const c = getCardById(id);
+        return c ? c.displayText : '';
+      }).join('');
+    }
+
+    function updatePreview() {
+      const previewEl = document.getElementById('live-preview-text');
+      const sentence = getComposedSentence();
+      const catchphrase = document.getElementById('catchphrase-select').value;
+      if (!sentence) {
+        previewEl.innerHTML = '<span class="text-slate-600 text-xs font-sans font-normal">下のカードをタップして真実を組み立てよう...</span>';
+        return;
+      }
+      previewEl.innerHTML = `<span>${escapeHtml(sentence)}</span><span class="text-cyber-amber ml-1">${escapeHtml(catchphrase)}</span>`;
+    }
+
+    // ==========================================
+    // 7. 暴露モーダル・履歴・コピー
+    // ==========================================
+    function openRevealModal(isTimeUp = false) {
+      stopTimer();
+      playSound('reveal');
+
+      const sentence = getComposedSentence();
+      const catchphrase = document.getElementById('catchphrase-select').value;
+      const activeTopic = (state.topicMode && state.currentTopic) ? state.currentTopic : null;
+
+      document.getElementById('modal-doc-id').textContent = 'X-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('modal-timeup-banner').classList.toggle('hidden', !isTimeUp);
+
+      const topicBox = document.getElementById('modal-topic-box');
+      if (activeTopic) {
+        topicBox.classList.remove('hidden');
+        document.getElementById('modal-topic-category').textContent = activeTopic.category;
+        document.getElementById('modal-topic-text').textContent = activeTopic.text;
+      } else {
+        topicBox.classList.add('hidden');
+      }
+
+      const sentenceEl = document.getElementById('modal-sentence');
+      const catchEl = document.getElementById('modal-catchphrase');
+      if (!sentence) {
+        sentenceEl.innerHTML = '<span class="text-slate-400 text-lg sm:text-2xl">（まだ何も気づいていない……記憶を消されたようだ）</span>';
+        catchEl.textContent = '';
+      } else {
+        sentenceEl.textContent = sentence;
+        catchEl.textContent = catchphrase;
+        saveToHistory(sentence, catchphrase, activeTopic ? activeTopic.text : null);
+      }
+
+      const modal = document.getElementById('reveal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRevealModal() {
+      const modal = document.getElementById('reveal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeAndRedeal() {
+      closeRevealModal();
+      dealNewHand(true);
+    }
+
+    function copyToClipboard(text, msg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('コピーに失敗しました');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyRevealedText() {
+      const sentence = getComposedSentence();
+      const catchphrase = document.getElementById('catchphrase-select').value;
+      const activeTopic = (state.topicMode && state.currentTopic) ? state.currentTopic.text : null;
+
+      let full = '';
+      if (activeTopic) full += `【お題】${activeTopic}\n`;
+      full += sentence
+        ? `【真実】${sentence}${catchphrase}\n#たった今考えた陰謀論を君に捧ぐよ`
+        : '（記憶を消されたようだ……）';
+      copyToClipboard(full, '陰謀論をコピーしました！');
+    }
+
+    function openHistoryModal() {
+      playSound('click');
+      const modal = document.getElementById('history-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHistoryModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('history-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 8. 解説モーダル制御（タイマー一時停止・再開連携）
+    // ==========================================
+    function openInfoModal(wordId, event) {
+      if (event) event.stopPropagation();
+      const card = WORD_DECK.find(w => w.id === wordId);
+      if (!card) return;
+
+      playSound('click');
+      const wasPaused = pauseTimer();
+
+      document.getElementById('info-modal-category').textContent = card.category;
+      document.getElementById('info-modal-title').textContent = card.text;
+      document.getElementById('info-modal-desc').textContent = card.desc || 'このワードに関する極秘ファイルは現在編集中です。';
+      document.getElementById('info-modal-pause-note').classList.toggle('hidden', !wasPaused);
+
+      const modal = document.getElementById('info-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById('info-modal');
+      if (modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      resumeTimer();
+    }
+
+    // Escキーでモーダルを閉じる
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeInfoModal();
+        closeHistoryModal();
+        closeRevealModal();
+      }
+    });
+
+    function saveToHistory(sentence, catchphrase, topicText) {
+      if (state.history.length > 0 &&
+          state.history[0].sentence === sentence &&
+          state.history[0].catchphrase === catchphrase &&
+          state.history[0].topic === topicText) return;
+
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.history.unshift({ topic: topicText, sentence, catchphrase, time });
+      if (state.history.length > 10) state.history.pop();
+      try { localStorage.setItem('conspiracy_game_history_v2', JSON.stringify(state.history)); } catch (e) {}
+      renderHistory();
+    }
+
+    function loadHistory() {
+      try {
+        const saved = localStorage.getItem('conspiracy_game_history_v2');
+        if (saved) state.history = JSON.parse(saved);
+      } catch (e) { state.history = []; }
+      renderHistory();
+    }
+
+    function clearHistory() {
+      state.history = [];
+      try { localStorage.removeItem('conspiracy_game_history_v2'); } catch (e) {}
+      renderHistory();
+      showToast('履歴をクリアしました');
+    }
+
+    function copyHistoryItem(idx) {
+      const item = state.history[idx];
+      if (!item) return;
+      let full = '';
+      if (item.topic) full += `【お題】${item.topic}\n`;
+      full += `【真実】${item.sentence}${item.catchphrase}\n#たった今考えた陰謀論を君に捧ぐよ`;
+      copyToClipboard(full, '履歴をコピーしました！');
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      document.getElementById('history-count-badge').textContent = state.history.length;
+      if (state.history.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-500 font-mono py-6 text-center">まだ暴露された真実がありません。</p>';
+        return;
+      }
+      list.innerHTML = state.history.map((item, i) => `
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-2.5 flex items-start justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            ${item.topic ? `<div class="text-[11px] text-amber-400/90 font-bold mb-0.5"><span class="font-mono mr-1">Q.</span>${escapeHtml(item.topic)}</div>` : ''}
+            <div class="text-xs sm:text-sm text-slate-100 font-serif leading-snug break-words">
+              <span class="font-mono text-[10px] text-cyber-green mr-1">#${String(i + 1).padStart(2, '0')}</span>
+              ${escapeHtml(item.sentence)}<span class="text-cyber-amber ml-1">${escapeHtml(item.catchphrase)}</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end gap-1 shrink-0">
+            <span class="text-[10px] font-mono text-slate-500">${item.time}</span>
+            <button onclick="copyHistoryItem(${i})" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] border border-slate-700" title="コピー">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
+```
